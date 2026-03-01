@@ -1,0 +1,30 @@
+# ─── Flash Navigator Backend Dependencies ───
+
+# Web framework
+fastapi[standard]~=0.115.0
+uvicorn[standard]~=0.32.0
+websockets~=13.0
+
+# Google GenAI SDK (Gemini 2.5 Flash)
+google-genai~=1.5.0
+
+# Google Cloud services
+google-cloud-speech~=2.28.0
+google-cloud-texttospeech~=2.21.0
+google-cloud-firestore~=2.19.0
+
+# Browser automation
+playwright~=1.49.0
+
+# Resilience & retry
+tenacity~=9.0.0
+
+# Settings & validation
+pydantic~=2.10.0
+pydantic-settings~=2.7.0
+
+# Async utilities
+aiofiles~=24.1.0
+
+# Logging
+structlog~=24.4.0

@@ -1,0 +1,9 @@
+[project]
+name = "flash-navigator-backend"
+version = "1.0.0"
+description = "Voice-controlled web automation agent — Backend"
+requires-python = ">=3.11"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"

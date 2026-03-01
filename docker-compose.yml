@@ -1,0 +1,46 @@
+# ═══════════════════════════════════════════════════════════════════════
+# Flash Navigator — Local Development Docker Compose
+# ═══════════════════════════════════════════════════════════════════════
+# Run:  docker compose up --build
+# Then: Open http://localhost:3000
+# ═══════════════════════════════════════════════════════════════════════
+
+services:
+  # ── Backend (FastAPI + Playwright) ─────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      - BROWSER_HEADLESS=true
+      - BACKEND_PORT=8080
+      - LOG_LEVEL=DEBUG
+      - MAX_SESSIONS=10
+    # Shared memory for Chromium
+    shm_size: "1gb"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # ── Frontend (Next.js) ────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_WS_URL: ws://localhost:8080/ws
+        NEXT_PUBLIC_API_URL: http://localhost:8080
+    ports:
+      - "3000:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
